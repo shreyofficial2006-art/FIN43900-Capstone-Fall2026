@@ -14,12 +14,12 @@ lets the Maple fund buy a Costco sleeve (up to 10%) if the price pays for that r
 
 ## Inputs you can change (pick ONE)
 
-| input | what it is | today's value | units |
-|---|---|---|---|
-| `cost_price` | Costco's share price on 30 Nov 2026, used by BOTH components | 1079.73 | USD per share |
-| `comp_fy2027` | Costco's FY2027 comparable-sales growth (the driver the AI reads) | about 0.054 (0.050 if the AI reading is rejected) | decimal per year |
-| `terminal_growth` | Costco's growth rate forever after FY2031 | 0.025 | decimal per year |
-| `loss_limit` | the fund's worst 12-month loss limit | -0.15 | decimal |
+| input | what it is | today's value | allowed new values | units |
+|---|---|---|---|---|
+| `cost_price` | Costco's share price on 30 Nov 2026, used by BOTH components | 1079.73 | 50 to 3000 | USD per share |
+| `comp_fy2027` | Costco's FY2027 comparable-sales growth (the driver the AI reads) | about 0.054 (0.050 if the AI reading is rejected) | -0.02 to 0.12 | decimal per year |
+| `terminal_growth` | Costco's growth rate forever after FY2031 | 0.025 | 0.015 to 0.035 | decimal per year |
+| `loss_limit` | the fund's worst 12-month loss limit | -0.15 | -0.40 to -0.05 | decimal |
 
 ## Outputs you predict
 

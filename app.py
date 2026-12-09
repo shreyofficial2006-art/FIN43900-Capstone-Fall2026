@@ -88,7 +88,7 @@ with c1:
     st.write(r.action_detail)
 with c2:
     st.subheader(f"2. System: {verdict}")
-    st.write("For decision use on single-name sleeve proposals. " + "; ".join(reasons) + ".")
+    st.write("For decision use on single-name sleeve proposals. Why: " + "; ".join(reasons) + ".")
 
 m = st.columns(5)
 m[0].metric("Implied return at the price", pct(r.implied["base"]), help="Costco's base-case cash flows at today's price")

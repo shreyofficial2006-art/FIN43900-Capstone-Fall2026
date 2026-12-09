@@ -40,7 +40,7 @@ INPUTS = {
     # name: (Scenario field, units, lower bound, upper bound, how to read the old value)
     "cost_price": ("cost_price", "USD per share", 50.0, 3000.0),
     "comp_fy2027": ("comp_fy2027", "decimal per year (0.03 = 3%)", -0.02, 0.12),
-    "terminal_growth": ("terminal_growth", "decimal per year (0.025 = 2.5%)", 0.0, 0.035),
+    "terminal_growth": ("terminal_growth", "decimal per year (0.025 = 2.5%)", 0.015, 0.035),
     "loss_limit": ("loss_limit", "decimal (-0.15 = -15%)", -0.40, -0.05),
 }
 DIRECTIONS = {"up", "down", "no change"}
