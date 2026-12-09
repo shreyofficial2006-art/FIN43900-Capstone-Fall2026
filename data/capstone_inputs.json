@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-11-30",
+  "note": "Integrated as-of date for both components: the 30 Nov 2026 close. Company documents published on or before this date are used; later ones are live checks only.",
+  "price_basis": "unadjusted close on 2026-11-30, ex-dividend (the $30 special dividend went ex on 2026-11-24)",
+  "price_close": 1079.73,
+  "price_source": "Yahoo Finance chart API, COST daily bars (same request family as Projects 1 and 2); response sha256 f68cdbfa745c71953d7f3d14c0cc67c72df059a4fb4b19d9f244fc79d7bf10ec; retrieved 2026-12-09",
+  "current_shares_m": 443.129349,
+  "current_shares_source": "Costco FY2026 Form 10-K cover page (Project 1, data unchanged)",
+  "rf_10y": 0.0493,
+  "rf_source": "DGS10 (10-year Treasury constant maturity, Federal Reserve H.15) for 2026-11-30 = 4.93%, ALFRED vintage 2026-12-08, sha256 92ee82ae68f94b03b3d928efa6cc6759c21cfde51a09e7e735b6ebc192f42e00. Cross-check: the same series gives 5.09% for 2026-10-16, Project 1's Treasury par-curve value.",
+  "erp": 0.045,
+  "erp_source": "Project 1's equity risk premium (analyst assumption, unchanged); bracketed 4.0%-5.5% in the robustness runs",
+  "beta_method": "OLS slope of COST on VT monthly total returns (Adj Close), 60 months to 2026-11; bracket 36/60/120/all months. Replaces Project 1's assumed 0.65.",
+  "special_dividend": {
+    "per_share": 30.0,
+    "total_usd_m": 13300.0,
+    "declared": "2026-11-10",
+    "record_date": "2026-11-24",
+    "ex_date": "2026-11-24",
+    "payable": "2026-12-04",
+    "source": "Costco press release 10 Nov 2026 (GlobeNewswire; SEC 8-K exhibit 99.1), data/releases/costco-2026-11-10-special-dividend.txt; ex-date from the Yahoo dividend events"
+  },
+  "events": [
+    {"date": "2026-10-07", "event": "FY2026 Form 10-K filed (base year of the valuation, Project 1)"},
+    {"date": "2026-11-04", "event": "October sales release (read by the AI component)"},
+    {"date": "2026-11-10", "event": "$30 special dividend declared; $4bn buyback reauthorized"},
+    {"date": "2026-11-24", "event": "special dividend record and ex-date"},
+    {"date": "2026-11-30", "event": "integrated as-of date (month-end close)"},
+    {"date": "2026-12-02", "event": "November sales release (after the cutoff: live check only)"},
+    {"date": "2026-12-04", "event": "special dividend paid"},
+    {"date": "2026-12-10", "event": "Q1 FY2027 results scheduled (after the cutoff: re-run trigger)"}
+  ]
+}

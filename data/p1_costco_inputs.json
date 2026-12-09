@@ -1,0 +1,217 @@
+{
+ "contract": {
+  "user": "Buy-side portfolio manager; no current position",
+  "security": "COST common stock (NASDAQ)",
+  "horizon": "12-24 months; five-year explicit forecast FY2027-FY2031",
+  "valuationDate": "2026-10-16",
+  "price": 989.11,
+  "currency": "USD",
+  "units": "USD millions, except per-share dollars, ratios and operating units",
+  "shareBasis": "444.427 million FY2026 weighted-average diluted shares; static fully diluted equivalent for intrinsic value",
+  "currentShares": 443.129349,
+  "sourceCutoff": "2026-10-16 close",
+  "author": "Shrey Goyal",
+  "created": "2026-10-19T20:12:06.810Z"
+ },
+ "historical": {
+  "year": 2026,
+  "sales": 297247,
+  "fees": 5907,
+  "revenue": 303154,
+  "merchCost": 264279,
+  "sga": 27190,
+  "ebit": 11685,
+  "interestExpense": 145,
+  "interestOther": 711,
+  "interestIncome": 601,
+  "pretax": 12251,
+  "tax": 3025,
+  "netIncome": 9226,
+  "da": 2674,
+  "financeAmort": 106,
+  "sbc": 924,
+  "cfo": 15817,
+  "capex": 6435,
+  "cfi": -6378,
+  "cff": -3355,
+  "fx": -38,
+  "cashBegin": 14161,
+  "cash": 20207,
+  "shortInvestments": 1094,
+  "ar": 3959,
+  "inventory": 19324,
+  "oca": 1998,
+  "ppe": 35633,
+  "opROU": 2697,
+  "ola": 4133,
+  "assets": 89045,
+  "ap": 22591,
+  "payroll": 5641,
+  "rewards": 3037,
+  "deferredFees": 3006,
+  "debtCurrent": 2248,
+  "ocl": 7429,
+  "debtLong": 3914,
+  "opLeaseLong": 2414,
+  "oll": 2962,
+  "liabilities": 53242,
+  "equity": 35803,
+  "financeLease": 1413,
+  "financeLeaseCurrent": 94,
+  "financeLeaseLong": 1319,
+  "opLeaseCurrent": 192,
+  "dividends": 2458,
+  "warehouses": 939,
+  "priorWarehouses": 914,
+  "members": 84.1,
+  "priorMembers": 81,
+  "dilutedShares": 444.427
+ },
+ "normalization": {
+  "tariffMarginBps": 3,
+  "tariffNetBenefit": 89.1741,
+  "discreteTaxBenefits": 155,
+  "normalizedTaxRate": 0.26,
+  "excludeNonInterestOther": 110,
+  "note": "Remove net 3bp retained tariff-margin benefit, not gross refund; normalize tax to 26%; fee increase is a persistent basis change with fading yield uplift."
+ },
+ "peers": [
+  {
+   "ticker": "WMT",
+   "price": 118.81,
+   "priceDate": "2026-10-16",
+   "periodEnd": "2026-07-31",
+   "shares": 7933.746241,
+   "cash": 11529,
+   "shortInvestments": 0,
+   "debt": 50411,
+   "financeLease": 6832,
+   "nci": 6561,
+   "revenue": 735840,
+   "ebit": 32280,
+   "netIncome": 22076
+  },
+  {
+   "ticker": "BJ",
+   "price": 102.95,
+   "priceDate": "2026-10-16",
+   "periodEnd": "2026-08-01",
+   "shares": 126.314692,
+   "cash": 29.982,
+   "shortInvestments": 0,
+   "debt": 629.245,
+   "financeLease": 50.039,
+   "nci": 0,
+   "revenue": 22811.63,
+   "ebit": 856.699,
+   "netIncome": 594.497
+  }
+ ],
+ "defaults": {
+  "compGrowth": 0.05,
+  "newWarehouses": 28,
+  "memberGrowth": 0.04,
+  "feeYield": 0.02,
+  "merchMargin": 0.1106111277826185,
+  "sgaRate": 0.09147274825313628,
+  "inventoryDays": 26.688688847770727,
+  "capexRate": 0.02164866256009312,
+  "nonFinanceDaRate": 0.008639279790880984,
+  "sbcRate": 0.0031085259060646534,
+  "taxRate": 0.26,
+  "dividendPayout": 0.26642098417515714,
+  "operatingCashPct": 0.03,
+  "terminalROIC": 0.12,
+  "terminalGrowth": 0.025,
+  "rf": 0.0509,
+  "beta": 0.65,
+  "erp": 0.045,
+  "costDebt": 0.055,
+  "waccOverride": null
+ },
+ "bounds": {
+  "compGrowth": [
+   -0.02,
+   0.08
+  ],
+  "newWarehouses": [
+   15,
+   35
+  ],
+  "memberGrowth": [
+   0.01,
+   0.06
+  ],
+  "feeYield": [
+   0,
+   0.03
+  ],
+  "merchMargin": [
+   0.105,
+   0.118
+  ],
+  "sgaRate": [
+   0.088,
+   0.098
+  ],
+  "inventoryDays": [
+   24,
+   32
+  ],
+  "capexRate": [
+   0.018,
+   0.026
+  ],
+  "taxRate": [
+   0.24,
+   0.3
+  ],
+  "terminalGrowth": [
+   0.015,
+   0.035
+  ],
+  "terminalROIC": [
+   0.08,
+   0.18
+  ],
+  "waccOverride": [
+   0.065,
+   0.105
+  ]
+ },
+ "cases": {
+  "low": {
+   "compGrowth": 0.025,
+   "memberGrowth": 0.025,
+   "feeYield": 0.005,
+   "merchMargin": 0.1081111277826185,
+   "sgaRate": 0.09247274825313628,
+   "newWarehouses": 20,
+   "inventoryDays": 29,
+   "capexRate": 0.024,
+   "waccOverride": 0.09,
+   "terminalGrowth": 0.02
+  },
+  "base": {},
+  "high": {
+   "compGrowth": 0.065,
+   "memberGrowth": 0.05,
+   "feeYield": 0.025,
+   "merchMargin": 0.1126111277826185,
+   "sgaRate": 0.09097274825313628,
+   "newWarehouses": 33,
+   "inventoryDays": 25.5,
+   "capexRate": 0.0205,
+   "waccOverride": 0.0725,
+   "terminalGrowth": 0.03
+  }
+ },
+ "sources": {
+  "cost10k": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "costRelease": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9918-k92426.htm",
+  "treasury": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+  "price": "https://query1.finance.yahoo.com/v8/finance/chart/COST?period1=1792108800&period2=1792281600&interval=1d",
+  "wmt10q": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+  "bj10q": "https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm"
+ }
+}

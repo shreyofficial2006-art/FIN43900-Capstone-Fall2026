@@ -1,0 +1,292 @@
+{
+  "generated_utc": "2026-12-09 20:09 UTC",
+  "as_of": "2026-11-30",
+  "price": 1079.72998046875,
+  "action": "DO NOT ADD a Costco sleeve",
+  "action_detail": "At $1,079.73 Costco's price implies 4.22% a year on our base cash flows (range 3.42%-4.88%), below the 8.73% its market risk requires. Hold BIL 75% / VT 25% (PILOT (objective not met)). Re-open below about $287.",
+  "verdict": "APPROVE",
+  "verdict_reasons": [
+    "the action (DO NOT ADD a Costco sleeve) holds in all 10 robustness runs (three operating cases, beta 0.52-0.84, ERP 4.0-5.5%, terminal ROIC up to 18% with 3.5% growth)",
+    "every interface rule passes and each planted interface failure is refused",
+    "the AI output only moves FY2027 growth, behind a guard with a fallback"
+  ],
+  "comp_fy2027_used": 0.05,
+  "comp_source": "no AI reading available: Project 1 base driver (5.0%) used",
+  "values": {
+    "low": 182.4188176060057,
+    "base": 276.81717697002864,
+    "high": 463.4224104028349
+  },
+  "wacc": {
+    "low": 0.09,
+    "base": 0.0865870911909073,
+    "high": 0.0725
+  },
+  "implied": {
+    "low": 0.034216485756909165,
+    "base": 0.04215080683920006,
+    "high": 0.04882680560943569
+  },
+  "required_return": 0.08731357759370909,
+  "beta": {
+    "beta": 0.844746168749091,
+    "se": 0.17523105769539343,
+    "months": 60,
+    "start": "2021-12",
+    "end": "2026-11",
+    "corr": 0.5348487984169835
+  },
+  "beta_bracket": {
+    "36 months": {
+      "beta": 0.5173296546819666,
+      "se": 0.31601663921060114,
+      "months": 36,
+      "start": "2023-12",
+      "end": "2026-11",
+      "corr": 0.2702984087861592
+    },
+    "60 months (base)": {
+      "beta": 0.844746168749091,
+      "se": 0.17523105769539343,
+      "months": 60,
+      "start": "2021-12",
+      "end": "2026-11",
+      "corr": 0.5348487984169835
+    },
+    "120 months": {
+      "beta": 0.6801541792087267,
+      "se": 0.11474823440396159,
+      "months": 120,
+      "start": "2016-12",
+      "end": "2026-11",
+      "corr": 0.47898962353523433
+    },
+    "All history": {
+      "beta": 0.6223188303243067,
+      "se": 0.06834691638318673,
+      "months": 221,
+      "start": "2008-07",
+      "end": "2026-11",
+      "corr": 0.5240320632814545
+    }
+  },
+  "rf": 0.0493,
+  "erp": 0.045,
+  "reverse_growth": 0.08046984347861544,
+  "entry_price": 286.59720971438367,
+  "terminal_share": 0.7998048910425509,
+  "weights": {
+    "BIL": 0.75,
+    "IEF": 0.0,
+    "LQD": 0.0,
+    "VT": 0.25,
+    "COST": 0.0
+  },
+  "modeled_return": 0.06080492554651805,
+  "vol": 0.03808115171817682,
+  "worst_12m": -0.13165235533327363,
+  "status": "PILOT (objective not met)",
+  "gs2": 0.047400000000000005,
+  "four_fund_weights": {
+    "BIL": 0.75,
+    "IEF": 0.0,
+    "LQD": 0.0,
+    "VT": 0.25
+  },
+  "four_fund_return": 0.06080492554651805,
+  "history_mu": 0.18311946287861344,
+  "checks": [
+    {
+      "id": "CC1",
+      "name": "Contradiction: COST return from history vs from valuation",
+      "history_mu": 0.18311946287861344,
+      "valuation_mu": 0.04215080683920006,
+      "gap_pts": 14.096865603941339,
+      "history_status": "ALLOCATE",
+      "history_return": 0.06573391650646856,
+      "valuation_status": "PILOT (objective not met)",
+      "valuation_return": 0.06080492554651805,
+      "detected": true,
+      "result": "History (18.31%) would put 10% in COST and report the 6.5% objective as MET (6.57%, ALLOCATE). The valuation (4.22%) keeps COST at 0% (PILOT (objective not met)). The system uses the valuation and flags the 14.1-point gap."
+    },
+    {
+      "id": "CC2",
+      "name": "Shared input: special dividend between balance sheet and price",
+      "value_with": 276.81717697002864,
+      "value_without": 306.74335157238175,
+      "diff_ps": 29.926174602353115,
+      "refused": true,
+      "detected": true,
+      "result": "Forgetting the dividend overstates the base value by $29.93 a share ($276.82 -> $306.74); the contract REFUSES that handoff."
+    },
+    {
+      "id": "CC3",
+      "name": "Shared input: stale valuation date and price (Project 1, 16 Oct)",
+      "detected": true,
+      "result": "Project 1's handoff ($989.11, 16 Oct) at the 30 Nov review: handoff refused: As-of date equals the allocator's review date; Price matches the allocator's close on the review date (within 0.5%)"
+    },
+    {
+      "id": "CC4",
+      "name": "Shared input: percent sent where a decimal is expected",
+      "detected": true,
+      "result": "Expected return 4.22 (should be 0.0422): handoff refused: Expected returns are decimals per year within -10% to 30%"
+    },
+    {
+      "id": "CC5",
+      "name": "Shared input: price basis (close vs total return) in a special-dividend month",
+      "r_close": 0.06663171179888372,
+      "r_adj": 0.0965957625124505,
+      "gap_pts": 2.996405071356678,
+      "implied_cash_ps": 30.332010134182383,
+      "result": "November 2026 COST return: 6.66% on closes vs 9.66% total return; the 3.0-point gap is $30.33 a share of cash, i.e. the $30 special dividend. The allocator uses total returns; the valuation uses the ex-dividend close with the dividend deducted - one event, booked once on each side."
+    }
+  ],
+  "robustness": {
+    "base": "DO NOT ADD a Costco sleeve",
+    "beta low": "DO NOT ADD a Costco sleeve",
+    "beta high": "DO NOT ADD a Costco sleeve",
+    "ERP 4.0%": "DO NOT ADD a Costco sleeve",
+    "ERP 5.5%": "DO NOT ADD a Costco sleeve",
+    "bull terminal (ROIC 18%, g 3.5%)": "DO NOT ADD a Costco sleeve",
+    "AI reader off (P1 driver)": "DO NOT ADD a Costco sleeve",
+    "low case admits?": "DO NOT ADD a Costco sleeve",
+    "base case admits?": "DO NOT ADD a Costco sleeve",
+    "high case admits?": "DO NOT ADD a Costco sleeve"
+  },
+  "ladder": [
+    {
+      "price": 250,
+      "implied": 0.09601332932307052,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.05,
+      "action": "ADD a Costco sleeve of 5% ($50,000)",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 275,
+      "implied": 0.08982823241323601,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.05,
+      "action": "ADD a Costco sleeve of 5% ($50,000)",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 300,
+      "implied": 0.08464182019944272,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 400,
+      "implied": 0.07021248796981126,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 500,
+      "implied": 0.06142350984206239,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 600,
+      "implied": 0.05550261214514899,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 700,
+      "implied": 0.05124076702080038,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 800,
+      "implied": 0.04802549739460248,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 900,
+      "implied": 0.0455130513514191,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 1000,
+      "implied": 0.04349548491495665,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 1079.73,
+      "implied": 0.042150806533768764,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    },
+    {
+      "price": 1200,
+      "implied": 0.04045602622545682,
+      "required": 0.08731357759370909,
+      "cost_weight": 0.0,
+      "action": "DO NOT ADD a Costco sleeve",
+      "status": "PILOT (objective not met)"
+    }
+  ],
+  "ai": null,
+  "ai_live_check": null,
+  "ai_challenge": null,
+  "facts": {
+    "bull_implied": 0.051990124794109506,
+    "bull_value": 330.0887533584634,
+    "required_beta_lo": 0.0725798344606885,
+    "required_beta_hi": 0.08731357759370909,
+    "required_erp_lo": 0.08308984674996364,
+    "required_erp_hi": 0.0957610392812,
+    "beta_lo": 0.5173296546819666,
+    "beta_hi": 0.844746168749091,
+    "p1_driver_value": 276.81717697002864,
+    "p1_driver_implied": 0.04215080683920006,
+    "ai_value_effect": 0.0,
+    "ai_implied_effect_bp": 0.0,
+    "breakeven_gs2_for_mix": 0.05299343260464261,
+    "breakeven_vt_for_mix": 0.12179999999999999,
+    "objective_gap_pts": -0.41950744534819534,
+    "history_mix": {
+      "BIL": 0.8,
+      "IEF": 0.0,
+      "LQD": 0.0,
+      "VT": 0.1,
+      "COST": 0.1
+    },
+    "history_return": 0.06573391650646856,
+    "history_worst12": -0.08012754737304177,
+    "history_status": "ALLOCATE",
+    "div_effect_ps": 29.926174602353115,
+    "value_without_div": 306.74335157238175,
+    "cc5_r_close": 0.06663171179888372,
+    "cc5_r_adj": 0.0965957625124505,
+    "cc5_cash_ps": 30.332010134182383,
+    "vt_mu": 0.10501970218607218,
+    "cost_vol": 0.23455583095188065,
+    "n_robustness_runs": 10
+  }
+}
