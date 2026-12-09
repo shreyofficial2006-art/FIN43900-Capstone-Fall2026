@@ -2,7 +2,7 @@
 
 > **AI disclosure:** I used Anthropic Claude (Opus 5.5, in the Claude app, agent mode) to write the code, retrieve the data and draft the documents and video scripts, and Purdue GenAI Studio (not yet called) as the in-app AI component. Every material use, its disposition and the check behind it are below. The analysis and the decision are mine (Shrey Goyal). **Education, not investment advice.**
 
-This is the single AI-use and validation record. Numbers come from `output/results.json` (generated 2026-12-09 20:09 UTC) through `build_docs.py`, so they match the memo and the app.
+This is the single AI-use and validation record. Numbers come from `output/results.json` (generated 2026-12-09 20:20 UTC) through `build_docs.py`, so they match the memo and the app.
 
 | Look here first | Section |
 |---|---|

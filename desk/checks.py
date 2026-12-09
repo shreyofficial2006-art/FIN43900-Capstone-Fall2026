@@ -20,13 +20,12 @@ CC5  Shared-input failure (price basis): COST's November return on unadjusted
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import date
 
 import pandas as pd
 
-from . import corporate, investment
+from . import corporate
 from .interface import HandoffError, validate_handoff
-from .system import AS_OF, DATA, Scenario, load_prices, load_vintages, run_system
+from .system import AS_OF, DATA, run_system
 
 
 def cc1_contradiction(base=None) -> dict:

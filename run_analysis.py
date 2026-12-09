@@ -235,12 +235,12 @@ def main():
                    "REJECTED: " + "; ".join(chall_rep.failed())) + ".\n")
     md += ["## 10. Data and as-of boundary\n",
            "| Input | Source | As of |", "|---|---|---|",
-           f"| BIL, IEF, LQD, VT, COST month-end Adj Close; COST close | Yahoo Finance chart API (daily bars) | 2008-06 to 2026-11 |",
+           "| BIL, IEF, LQD, VT, COST month-end Adj Close; COST close | Yahoo Finance chart API (daily bars) | 2008-06 to 2026-11 |",
            f"| GS2 vintages | ALFRED (St. Louis Fed), one vintage per decision date | vintage {base.gs2.vintage_date} |",
-           f"| 10-year Treasury (rf) | ALFRED DGS10 vintage 2026-12-08, value for 2026-11-30 | 4.93% |",
-           f"| Costco FY2026 statements | Form 10-K filed 2026-10-07 (Project 1 inputs, unchanged) | FY ended 2026-08-30 |",
-           f"| $30 special dividend | Costco release 2026-11-10 (8-K ex. 99.1) | ex/record 2026-11-24, paid 2026-12-04 |",
-           f"| October 2026 sales release (AI input) | Costco release 2026-11-04 (GlobeNewswire) | 9 weeks to 2026-11-01 |",
+           "| 10-year Treasury (rf) | ALFRED DGS10 vintage 2026-12-08, value for 2026-11-30 | 4.93% |",
+           "| Costco FY2026 statements | Form 10-K filed 2026-10-07 (Project 1 inputs, unchanged) | FY ended 2026-08-30 |",
+           "| $30 special dividend | Costco release 2026-11-10 (8-K ex. 99.1) | ex/record 2026-11-24, paid 2026-12-04 |",
+           "| October 2026 sales release (AI input) | Costco release 2026-11-04 (GlobeNewswire) | 9 weeks to 2026-11-01 |",
            "", "Details, hashes and checks: [`docs/data-card.md`](../docs/data-card.md)."]
     OUT.mkdir(exist_ok=True)
     (OUT / "results.md").write_text("\n".join(md) + "\n", encoding="utf-8")

@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 from . import ai_reader, corporate, investment
-from .interface import ValuationHandoff, HandoffError, evaluate_handoff, validate_handoff
+from .interface import ValuationHandoff, evaluate_handoff
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
