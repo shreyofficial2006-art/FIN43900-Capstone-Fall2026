@@ -1,0 +1,21 @@
+FIN 439 Capstone - Video 2: Technical overview (Shrey Goyal)
+Duration 3:59. Speaker: Shrey Goyal.
+How this transcript was made: automatic speech-to-text of the recording (Purdue GenAI Studio, 10 Dec 2026), then corrected line by line against the recording and my speaking script with Claude's help (file names, numbers and terms the speech-to-text misheard, e.g. "Jennie Surya" -> "GenAI Studio", "JSOM" -> "JSON", "handle" -> "handoff").
+
+[0:00] This is Video 2. I'll just open the flow chart here real quick. I used Anthropic's Claude to write this code and Purdue GenAI Studio for the AI part. The analysis and the decision are mine. Education, not investment advice.
+
+Here's how data flows. On the left, the AI release reader reads Costco's monthly sales release. A guard checks its answer. If the answer passes, it sets Costco's 2027 sales growth in the valuation. If not, the valuation uses Project 1's 5%.
+
+The valuation is my Project 1 engine in Python. It produces one handoff: the return Costco's price implies, the return its risk requires, the date, the price, and corporate events like the special dividend. A contract with eight rules checks the handoff: same company, dollars, same date, same price, returns as decimals, cases in order, the dividend deducted, and one formula for the required return. Only then does the Project 2 allocator use it.
+
+Each box is one file. corporate.py is the valuation. investment.py is the allocator. interface.py is the contract. ai_reader.py is the AI part. system.py runs everything and writes the two-part recommendation. The app only displays results; it has no math of its own.
+
+This is the AI component. It sends the release to GenAI Studio and asks for JSON with a quote for every number. The guard has eight checks. The important one, G5, finds the gas-and-currency table, the Total Company row and the last column on its own, and rejects the AI if its number isn't there. The guard can only accept or reject; it never makes up a number. Every call is saved with the exact prompt and answer, so anyone can replay it without a key.
+
+If we go to tab 3, the result over here. This is my Locked Changed-Input Record. I wrote my prediction myself with AI closed, and it was committed to GitHub before the run. I changed Costco's price from $1,079.73 to $1,200. I predicted the implied return would go down, Costco's weight would stay at zero, the decision would stay the same, and the DCF value would not change. Three out of four were right. The value actually dropped by 36 cents, because the discount rate uses market weights: a higher stock price slightly raises the equity weight, which raises the discount rate a tiny bit. The decision didn't change, because a higher price only makes Costco's return gap wider.
+
+These are the cross-component tests. Each one plants a mistake at the handoff: Costco's return from history instead of the valuation, the dividend forgotten, an old price, a percent instead of a decimal, and the wrong price type. All five are caught. Section 7: across ten tougher versions of my assumptions, the decision never changes.
+
+One limitation: about 80% of Costco's value is terminal value, so the answer depends on long-run assumptions. Even my most optimistic case only gets to 5.2% a year.
+
+To reproduce it, the README has the commands: install the requirements and run one script, and it prints the same decision line. It needs no internet and no key. Thanks. [3:59]

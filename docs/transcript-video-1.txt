@@ -1,0 +1,17 @@
+FIN 439 Capstone - Video 1: How I built it with AI (Shrey Goyal)
+Duration 3:40. Speaker: Shrey Goyal.
+How this transcript was made: automatic speech-to-text of the recording (Purdue GenAI Studio, 10 Dec 2026), then corrected line by line against the recording and my speaking script with Claude's help (names, numbers and finance terms the speech-to-text misheard, e.g. "Shreya Gollum" -> "Shrey Goyal", "Tables" -> "T-bills").
+
+[0:00] Hi, I'm Shrey Goyal. This is Video 1 of my FIN 439 capstone project, the Maple Integrated Decision Desk. I used Anthropic's Claude to write the code, collect the data and draft my documents, and Purdue GenAI Studio inside the app to read Costco's sales releases. The analysis and the decision are mine. This is education, not investment advice.
+
+If I scroll down to over here: I reused my two projects. From Project 1, my Costco valuation. It was in JavaScript, so Claude moved it to Python, and a test proves it gives the exact same answer as before: 344 dollars and 20 cents a share. From Project 2, my allocator for the Maple Education Fund, the one-million-dollar scholarship reserve. A test proves it still picks 75% T-bills and 25% world stocks.
+
+If I go back up to the recommendation here: the question. A trustee wants to put up to 10% of the fund into Costco stock, because Costco went up about 18% a year for five years.
+
+Here's how my thinking changed. My first idea was to just add Costco to the allocator, like another fund. When I fed it Costco's history, it put the full 10% in Costco and said the fund's 6.5% target was met. That looked too good. History shows what Costco already did. It doesn't tell you what a buyer earns from today's price, right? So the valuation decides instead. At $1,079.73, my cash flows give Costco only 4.22% a year. Its risk needs 8.73%. T-bills already pay 4.74%. So the rule became: the price has to pay for the risk before the fund can buy Costco at all.
+
+One AI suggestion I changed: Claude's first version let the fund buy Costco if it beat T-bills by any tiny amount. In the best case, that was a 5% stock position for almost no extra return, so I made the stricter rule. I also fixed my Project 1 feedback: beta is now estimated from 60 months of data, 0.84, not assumed. And Costco paid a $30 special dividend in November, so the valuation subtracts it.
+
+Now, one AI output I checked myself. GenAI Studio read this Costco release and said year-to-date comparable sales, excluding gas and currency, grew 7.5%. Here is the table excluding gasoline and foreign exchange, Total Company row, nine-week column: 7.5%. It matches, so I accepted it. Then I pushed back on purpose and told it the answer was 8.1%, which is actually the U.S. number. It kept 7.5%, and if it had switched, the code would have rejected it.
+
+If I had more time, I'd give the four funds forward-looking returns like Costco has now, and test the reader on more releases. Thanks for watching. [3:40]
