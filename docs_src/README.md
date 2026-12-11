@@ -20,6 +20,8 @@
 
 **Live app (no install):** {{app_url}}
 
+**Videos (Unlisted):** [1 - How I built it with AI]({{v1_url}}) ({{v1_duration}}) · [2 - Technical overview]({{v2_url}}) ({{v2_duration}}) · [3 - Committee presentation]({{v3_url}}) ({{v3_duration}}) · transcripts in [`docs/`](docs)
+
 ![The app on the 30 Nov 2026 base case](output/app_decision.png)
 
 ## Run it (about 5 minutes the first time)

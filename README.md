@@ -20,6 +20,8 @@
 
 **Live app (no install):** https://shreyofficial2006-art-fin43900-capstone-fall2026-app-wnl1lg.streamlit.app/
 
+**Videos (Unlisted):** [1 - How I built it with AI](https://youtu.be/8fSDHLZPIMk) (3:41) · [2 - Technical overview](https://youtu.be/7uAiZzRe6oI) (3:59) · [3 - Committee presentation](https://youtu.be/8zedAHaDNgQ) (3:36) · transcripts in [`docs/`](docs)
+
 ![The app on the 30 Nov 2026 base case](output/app_decision.png)
 
 ## Run it (about 5 minutes the first time)

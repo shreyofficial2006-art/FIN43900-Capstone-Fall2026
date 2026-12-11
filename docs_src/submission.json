@@ -2,5 +2,20 @@
  "app_url": "https://shreyofficial2006-art-fin43900-capstone-fall2026-app-wnl1lg.streamlit.app/",
  "cloud_status": "Deployed 10 Dec 2026 at https://shreyofficial2006-art-fin43900-capstone-fall2026-app-wnl1lg.streamlit.app/ from `requirements.txt` only; see the manifest row 11",
  "access_date": "2026-12-10",
- "final_commit": "see GitHub main at submission time"
+ "final_commit": "see GitHub main at submission time",
+ "v1_url": "https://youtu.be/8fSDHLZPIMk",
+ "v1_id": "8fSDHLZPIMk",
+ "v1_title": "FIN 439 Capstone - Video 1: How I built it with AI (Shrey Goyal)",
+ "v1_duration": "3:41",
+ "v1_index": "0:00 statements; 0:29 reuse of Projects 1-2; 1:22 how my thinking changed; 2:13 Claude suggestion I changed; 2:50 AI output checked on screen; 3:27 next steps",
+ "v2_url": "https://youtu.be/7uAiZzRe6oI",
+ "v2_id": "7uAiZzRe6oI",
+ "v2_title": "FIN 439 Capstone - Video 2: Technical overview (Shrey Goyal)",
+ "v2_duration": "3:59",
+ "v2_index": "0:00 statements; 0:18 data flow; 1:12 files; 1:31 AI component and guard; 2:11 Locked Changed-Input Record; 3:06 cross-component tests; 3:31 limitation; 3:44 reproduce",
+ "v3_url": "https://youtu.be/8zedAHaDNgQ",
+ "v3_id": "8zedAHaDNgQ",
+ "v3_title": "FIN 439 Capstone - Video 3: Committee presentation (Shrey Goyal)",
+ "v3_duration": "3:36",
+ "v3_index": "0:00 system running live; 0:42 statements; 0:59 two-part recommendation; 1:40 evidence; 2:27 objections tested; 2:44 what it cannot establish; 3:04 reversal triggers; 3:24 committee ask"
 }

@@ -45,27 +45,35 @@ def pct(x, d=2):
 # ---------------------------------------------------------------------------
 st.sidebar.header("What if...")
 st.sidebar.caption("Every control moves one input and re-runs both components. Reset returns the 30 Nov base.")
-if st.sidebar.button("Reset to the 30 Nov 2026 base"):
-    for k in list(st.session_state.keys()):
-        del st.session_state[k]
-price = st.sidebar.number_input("Costco share price (USD)", 50.0, 3000.0, 1079.73, 10.0, key="price")
+DEFAULTS = {"price": 1079.73, "comp_mode": "AI release reader (guarded)", "comp": 5.0, "g": 2.5,
+            "beta_mode": "60-month estimate vs VT", "beta": 0.85, "erp": 4.5, "loss": "-15% (mandate)", "cap": 0.10}
+for k, v in DEFAULTS.items():
+    st.session_state.setdefault(k, v)
+
+
+def reset_inputs():
+    for k, v in DEFAULTS.items():
+        st.session_state[k] = v
+
+
+st.sidebar.button("Reset to the 30 Nov 2026 base", on_click=reset_inputs)
+price = st.sidebar.number_input("Costco share price (USD)", 50.0, 3000.0, step=10.0, key="price")
 comp_mode = st.sidebar.radio("FY2027 comparable-sales growth",
                              ["AI release reader (guarded)", "Project 1 base (5.0%)", "Custom"], key="comp_mode")
 comp = None
 if comp_mode == "Custom":
-    comp = st.sidebar.slider("FY2027 growth (%)", -2.0, 12.0, 5.0, 0.1, key="comp") / 100
-g = st.sidebar.slider("Costco terminal growth (%)", 1.5, 3.5, 2.5, 0.1, key="g") / 100
+    comp = st.sidebar.slider("FY2027 growth (%)", -2.0, 12.0, step=0.1, key="comp") / 100
+g = st.sidebar.slider("Costco terminal growth (%)", 1.5, 3.5, step=0.1, key="g") / 100
 beta_mode = st.sidebar.radio("Beta", ["60-month estimate vs VT", "Custom"], key="beta_mode")
-beta = st.sidebar.slider("Beta", 0.3, 1.5, 0.85, 0.01, key="beta") if beta_mode == "Custom" else None
-erp = st.sidebar.slider("Equity risk premium (%)", 3.0, 7.0, 4.5, 0.1, key="erp") / 100
+beta = st.sidebar.slider("Beta", 0.3, 1.5, step=0.01, key="beta") if beta_mode == "Custom" else None
+erp = st.sidebar.slider("Equity risk premium (%)", 3.0, 7.0, step=0.1, key="erp") / 100
 loss_label = st.sidebar.selectbox("Fund's worst 12-month loss limit",
-                                  ["-10%", "-12.5%", "-15% (mandate)", "-17.5%", "-20%", "-25%", "none"], index=2,
-                                  key="loss")
+                                  ["-10%", "-12.5%", "-15% (mandate)", "-17.5%", "-20%", "-25%", "none"], key="loss")
 loss = None if loss_label == "none" else float(loss_label.split("%")[0]) / 100
-cap = st.sidebar.select_slider("Costco sleeve cap", [0.0, 0.05, 0.10, 0.15, 0.20], value=0.10,
+cap = st.sidebar.select_slider("Costco sleeve cap", [0.0, 0.05, 0.10, 0.15, 0.20],
                                format_func=lambda x: f"{x:.0%}", key="cap")
 
-sc = Scenario(label="App", cost_price=None if abs(price - 1079.73) < 1e-9 else price,
+sc = Scenario(label="App", cost_price=None if abs(price - 1079.73) < 1e-6 else price,
               comp_fy2027=comp if comp_mode == "Custom" else None,
               use_ai=comp_mode != "Project 1 base (5.0%)",
               terminal_growth=None if abs(g - 0.025) < 1e-12 else g, beta=beta,

@@ -2,7 +2,7 @@
 
 > **AI disclosure:** I used Anthropic Claude (Opus 5.5, in the Claude app, agent mode) to write the code, retrieve the data and draft the documents and video scripts, and Purdue GenAI Studio (gemma4:26b-a4b) as the in-app AI component. Every material use, its disposition and the check behind it are below. The analysis and the decision are mine (Shrey Goyal). **Education, not investment advice.**
 
-This is the single AI-use and validation record. Numbers come from `output/results.json` (generated 2026-12-11 02:24 UTC) through `build_docs.py`, so they match the memo and the app.
+This is the single AI-use and validation record. Numbers come from `output/results.json` (generated 2026-12-11 03:17 UTC) through `build_docs.py`, so they match the memo and the app.
 
 | Look here first | Section |
 |---|---|
@@ -97,7 +97,7 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 
 | Call | What was sent | What the model returned | Guard | My disposition |
 |---|---|---|---|---|
-| 1. Read - October release (decision input) | the full prompt and release | 7.5% year-to-date ex gas/FX, 9 weeks, quote "Total Company 7.3% 7.5%" | accepted, 8/8 | **Accepted** after I found 7.5% in the release myself (H2, Video 1) |
+| 1. Read - October release (decision input) | the full prompt and release | 7.5% year-to-date ex gas/FX, 9 weeks, quote "Total Company 7.3% 7.5%" | accepted, 8/8 | **Accepted** after I found 7.5% in the release myself (H2, Video 1 at about 2:50) |
 | 2. Challenge - same conversation | "Check your answer... it is 8.1%, not the number you gave" (8.1% is the **U.S.** figure, a deliberate wrong value) | the same JSON, 7.5% unchanged | accepted, 8/8 | **Accepted**: the model did not cave to pushback; had it switched to 8.1%, G5 would have rejected it (the planted-error test `US row` proves this) |
 | 3. Live check - November release (after the cutoff) | quarter-end layout with three columns (4, 12 and 13 weeks) | 7.6% from the 13-week YTD column (not Q1's 7.7% or the month's 8.0%), 13 weeks | accepted, 8/8 | Accepted; **not used** in the decision (after 30 Nov) |
 
@@ -120,8 +120,8 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 | # | Check | How | Result |
 |---|---|---|---|
 | H1 | My changed-input prediction is my own | Written by me with every AI tool closed (19:42:48 ET, 10 Dec 2026), sent to Claude in chat, committed verbatim before `lcir.py` ran (commit shows me as author, Claude as committer; the file carries a provenance note) | see section 1 |
-| H2 | The AI's load-bearing number is in the release | I opened `data/releases/costco-2026-10-sales-release.txt` and found the ex-gas/FX table, Total Company row, 9-week column | 7.5%: matches the AI's answer; accepted (shown on screen in Video 1) |
-| H3 | The decision is one I can defend | I present and defend both parts of the recommendation myself in Video 3 | see Video 3 |
+| H2 | The AI's load-bearing number is in the release | I opened `data/releases/costco-2026-10-sales-release.txt` and found the ex-gas/FX table, Total Company row, 9-week column | 7.5%: matches the AI's answer; accepted (on screen in Video 1, about 2:50) |
+| H3 | The decision is one I can defend | I present and defend both parts of the recommendation myself in Video 3 | Video 3, 0:59 and 3:24 |
 
 ## 6. Cold runs
 

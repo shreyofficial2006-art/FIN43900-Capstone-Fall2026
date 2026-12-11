@@ -1,0 +1,21 @@
+FIN 439 Capstone - Video 3: Committee presentation (Shrey Goyal)
+Duration 3:36. Speaker: Shrey Goyal. Opens with the system running live (Streamlit Community Cloud).
+How this transcript was made: automatic speech-to-text of the recording (Purdue GenAI Studio, 10 Dec 2026), then corrected line by line against the recording and my speaking script with Claude's help (e.g. "cost course" -> "Costco", "Jenny asked you" -> "GenAI Studio", "tables" -> "T-bills").
+
+[0:00] Good evening. Here is the system running live. It says: do not add a Costco sleeve, and approve the system for this kind of decision. Let me change one thing. If we go to the Costco share price over here, at $250 the price now pays for the risk, so Costco is allowed in at 5%, and the system says DEFER, because at that price the answer depends on which case is right. Now let's reset it.
+
+I'm Shrey Goyal, lead analyst. I used Anthropic's Claude to build this system and GenAI Studio to read Costco's releases. The analysis and the decision are mine. Education, not investment advice.
+
+My recommendation has two parts. One: do not add Costco now. Keep the fund at 75% T-bills and 25% world stocks, and look again below about $287 a share. Two: approve this system for single-stock decisions on three conditions: re-run it after every Costco report, starting with the first-quarter results due December 10th; only use the AI reader through its guard; and keep the main allocation a pilot until you settle Project 2's target-versus-loss-limit conflict.
+
+The evidence. At $1,079.73, Costco's price gives about 4.22% a year on my cash flows. Its risk needs 8.73%. T-bills pay 4.74%. So owning Costco today means taking stock risk for less than cash. My valuation is about $277 a share, against a price over a thousand.
+
+Why not trust Costco's 18% history? Because when I fed history in, the allocator bought the full 10% and said the target was met. That history mostly reflects investors paying more for each dollar of earnings, and that can't repeat forever.
+
+I tested the objections: low and high cases, different betas, different risk premiums, an optimistic long run, and the AI turned off. The answer is the same in all ten runs.
+
+What the system can't prove: that Costco is overvalued. Most of the value is long-term, and the market may expect more than I do. It doesn't time the stock, and it knows nothing after November 30th.
+
+What would change my mind: a price below about $287, or results strong enough that the implied return reaches the required return. If any safety check fails, the system stops making stock calls until it's fixed.
+
+My ask: decline Costco today, approve the system with those three conditions, and re-run it after Costco's first-quarter results. Thank you. [3:36]
