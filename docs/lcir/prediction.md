@@ -34,14 +34,16 @@ lets the Maple fund buy a Costco sleeve (up to 10%) if the price pays for that r
 Fill in every line inside the box. Keep the words before the colons exactly as they are.
 
 ```text
-input: 
-new_value: 
-expected_cost_value_direction: 
-expected_cost_expected_return_direction: 
-expected_cost_weight_direction: 
-expected_action: 
-why: 
+input: cost_price
+new_value: 1200.00
+expected_cost_value_direction: no change
+expected_cost_expected_return_direction: down
+expected_cost_weight_direction: no change
+expected_action: same
+why: "Paying $1,200 for the same projected cash flows lowers the implied annual return, while the DCF uses the same cash flows and discount rate. The implied return was already below the required return, so Costco stays at 0% and the fund stays 75% BIL / 25% VT."
 predicted_by: Shrey Goyal
 ai_used_for_this_prediction: no
-written_at: 
+written_at: "2026-12-10T19:42:48-05:00"
 ```
+
+_Provenance: Shrey wrote the box above himself with AI closed (timestamp 19:42:48 ET, 10 Dec 2026) and sent it in chat; Claude pasted it verbatim, added nothing but the pre-filled `ai_used_for_this_prediction: no` line, and committed it at his request before `lcir.py` was run._
