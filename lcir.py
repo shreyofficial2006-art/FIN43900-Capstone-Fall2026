@@ -116,9 +116,15 @@ def snapshot(r) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="verify the saved record, do not run")
+    ap.add_argument("--render", action="store_true", help="re-render result.md from the saved JSON")
     a = ap.parse_args()
     pred = parse_prediction(PRED.read_text(encoding="utf-8"))
     state = committed_state()
+    if a.render:
+        rec = json.loads(RESULT_JSON.read_text(encoding="utf-8"))
+        RESULT_MD.write_text(render(rec), encoding="utf-8")
+        print("re-rendered docs/lcir/result.md from output/lcir_result.json (numbers unchanged)")
+        return
     if a.check:
         if not RESULT_JSON.exists():
             raise SystemExit("no saved run yet")
@@ -192,8 +198,8 @@ The AI release reader was replayed from its recorded call: no live AI request du
 |---|---|
 | Prediction file | `docs/lcir/prediction.md`, commit `{rec['prediction_commit']}` by {rec['prediction_author']} at {rec['prediction_committed_at']} |
 | Pushed to GitHub before the run | {'yes' if rec['prediction_pushed_before_run'] else 'not detected on this machine (check the GitHub commit time)'} |
-| Input changed | `{rec['input']}`: {rec['old_value']} -> {rec['new_value']} ({rec['units']}) |
-| Written with AI off | {p['ai_used_for_this_prediction']} (predicted by {p['predicted_by']}, {p['written_at']}) |
+| Input changed | `{rec['input']}`: {rec['old_value']:,.2f} -> {rec['new_value']:,.2f} ({rec['units']}) |
+| AI used for the prediction | {p['ai_used_for_this_prediction']} (predicted by {p['predicted_by']}, written {p['written_at']}) |
 
 ## Before and after
 

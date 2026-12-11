@@ -1,0 +1,94 @@
+{
+  "prediction": {
+    "input": "cost_price",
+    "new_value": 1200.0,
+    "expected_cost_value_direction": "no change",
+    "expected_cost_expected_return_direction": "down",
+    "expected_cost_weight_direction": "no change",
+    "expected_action": "same",
+    "why": "\"Paying $1,200 for the same projected cash flows lowers the implied annual return, while the DCF uses the same cash flows and discount rate. The implied return was already below the required return, so Costco stays at 0% and the fund stays 75% BIL / 25% VT.\"",
+    "predicted_by": "Shrey Goyal",
+    "ai_used_for_this_prediction": "no",
+    "written_at": "\"2026-12-10T19:42:48-05:00\""
+  },
+  "prediction_commit": "e0354fbd5cc7418354b4dcaf6e8462b0ef5a64fe",
+  "prediction_committed_at": "2026-12-10T21:15:44-05:00",
+  "prediction_author": "shreyofficial2006-art",
+  "prediction_pushed_before_run": true,
+  "run_at_utc": "2026-12-11T02:22:37+00:00",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "input": "cost_price",
+  "units": "USD per share",
+  "old_value": 1079.72998046875,
+  "new_value": 1200.0,
+  "before": {
+    "cost_value_base": 277.4803129197682,
+    "cost_expected_return": 0.04218820691675831,
+    "cost_required_return": 0.08731357759370909,
+    "cost_weight": 0.0,
+    "weights": {
+      "BIL": 0.75,
+      "IEF": 0.0,
+      "LQD": 0.0,
+      "VT": 0.25,
+      "COST": 0.0
+    },
+    "modeled_return": 0.06080492554651805,
+    "worst_12m": -0.13165235533327363,
+    "status": "PILOT (objective not met)",
+    "action": "DO NOT ADD a Costco sleeve",
+    "action_detail": "At $1,079.73 Costco's price implies 4.22% a year on our base cash flows (range 3.43%-4.88%), below the 8.73% its market risk requires. Hold BIL 75% / VT 25% (PILOT (objective not met)). Re-open below about $287.",
+    "entry_price": 287.2512312384333,
+    "contract_ok": true,
+    "price": 1079.72998046875
+  },
+  "after": {
+    "cost_value_base": 277.12139526286444,
+    "cost_expected_return": 0.040489744688766635,
+    "cost_required_return": 0.08731357759370909,
+    "cost_weight": 0.0,
+    "weights": {
+      "BIL": 0.75,
+      "IEF": 0.0,
+      "LQD": 0.0,
+      "VT": 0.25,
+      "COST": 0.0
+    },
+    "modeled_return": 0.06080492554651805,
+    "worst_12m": -0.13165235533327363,
+    "status": "PILOT (objective not met)",
+    "action": "DO NOT ADD a Costco sleeve",
+    "action_detail": "At $1,200.00 Costco's price implies 4.05% a year on our base cash flows (range 3.29%-4.70%), below the 8.73% its market risk requires. Hold BIL 75% / VT 25% (PILOT (objective not met)). Re-open below about $287.",
+    "entry_price": 287.2512312384333,
+    "contract_ok": true,
+    "price": 1200.0
+  },
+  "reconciliation": [
+    {
+      "item": "cost value",
+      "predicted": "no change",
+      "actual": "down",
+      "match": false
+    },
+    {
+      "item": "cost return",
+      "predicted": "down",
+      "actual": "down",
+      "match": true
+    },
+    {
+      "item": "cost weight",
+      "predicted": "no change",
+      "actual": "no change",
+      "match": true
+    },
+    {
+      "item": "committee action",
+      "predicted": "same",
+      "actual": "same",
+      "match": true
+    }
+  ],
+  "ai_mode": "replay of the recorded call (no live AI during the run)"
+}
