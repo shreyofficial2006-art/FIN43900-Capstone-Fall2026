@@ -1,6 +1,6 @@
 # Investment Committee Memo - Maple Education Fund: the Costco sleeve proposal
 
-> **AI disclosure:** I used Anthropic Claude (Opus 5.5, Claude app) to write the code, retrieve the data and draft this memo, and Purdue GenAI Studio (not yet called) inside the system to read Costco's sales releases. The record of every material AI use and check is [`validation-and-ai-use.md`](validation-and-ai-use.md). The analysis and the decision are mine. **Education, not investment advice.**
+> **AI disclosure:** I used Anthropic Claude (Opus 5.5, Claude app) to write the code, retrieve the data and draft this memo, and Purdue GenAI Studio (gemma4:26b-a4b) inside the system to read Costco's sales releases. The record of every material AI use and check is [`validation-and-ai-use.md`](validation-and-ai-use.md). The analysis and the decision are mine. **Education, not investment advice.**
 
 **To:** Investment Committee, Maple Education Fund ($1,000,000 scholarship reserve; fictional course client)
 **From:** Shrey Goyal, lead analyst · **Meeting:** December 2026 · **As of:** 30 November 2026 close for every input (prices, GS2 vintage, Treasury yield, valuation date). Costco news published by that date is used; anything later is a live check only.
@@ -16,24 +16,24 @@ A trustee argued that Costco "compounds at 18% a year" and would close the reser
 
 | Evidence | Number | Where |
 |---|---|---|
-| Annual return the $1,079.73 price implies on my Project 1 cash flows | **4.22%** (low case 3.42%, high 4.88%) | results §3 |
+| Annual return the $1,079.73 price implies on my Project 1 cash flows | **4.22%** (low case 3.43%, high 4.88%) | results §3 |
 | Return Costco's market risk requires (CAPM: 4.93% 10-year Treasury + beta 0.84 x 4.5% ERP) | **8.73%**, 4.5 points above the implied return | results §3 |
 | T-bill yield the fund already earns (GS2 as known on 30 Nov) | **4.74%**, above Costco's implied return | results §5 |
-| DCF value per share | **$277** (range $182 to $463) vs the $1,079.73 close | results §3 |
+| DCF value per share | **$277** (range $183 to $464) vs the $1,079.73 close | results §3 |
 | Perpetual growth the price needs with my operating forecast (reverse DCF) | **8.05%**, above any defensible long-run nominal growth | results §3 |
 | Price at which the implied return reaches the required return (entry price) | about **$287** | results §8 |
 | History-based estimate vs valuation-based estimate | 18.31% vs 4.22%: using history flips the sleeve from 0% to 10% | CC1 |
 
 **The result that changed my recommendation** is the source of Costco's expected return: history says add 10% and declare the mandate solved; the valuation says the price already pays for more growth than the business is likely to deliver. History measures what Costco *did* (much of it a rising valuation multiple); the price decides what a buyer *can earn from here*.
 
-**Results that did not change it.** The $30 special dividend moves the value by $29.93 a share (it is deducted because the 30 Nov price is ex-dividend); the AI-read FY2027 growth (5.00% instead of Project 1's 5.0%) moves it by $+0.00; the beta dispute (estimate 0.84 vs Project 1's assumed 0.65) moves the DCF value but not the implied return. None closes a 4.5-point gap. **One that did not change the action but should change how you read it:** the four funds still use Project 2's trailing averages (VT 10.50%), while Costco now uses a forward-looking estimate. With forward-looking equity returns the reserve's modeled 6.08% would likely be lower, so the objective gap the committee must resolve in March is probably wider than it looks.
+**Results that did not change it.** The $30 special dividend moves the value by $29.93 a share (it is deducted because the 30 Nov price is ex-dividend); the AI-read FY2027 growth (5.43% instead of Project 1's 5.0%) moves it by $+0.66; the beta dispute (estimate 0.84 vs Project 1's assumed 0.65) moves the DCF value but not the implied return. None closes a 4.5-point gap. **One that did not change the action but should change how you read it:** the four funds still use Project 2's trailing averages (VT 10.50%), while Costco now uses a forward-looking estimate. With forward-looking equity returns the reserve's modeled 6.08% would likely be lower, so the objective gap the committee must resolve in March is probably wider than it looks.
 
 ## Assumptions and sensitivities
 
 | Assumption | Base | Alternative | Effect on the action |
 |---|---|---|---|
-| Project 1 operating cases (sales per warehouse, members, openings, margins, capex) | base | low / high | implied 3.42% / 4.88%; no sleeve in any case |
-| FY2027 comparable growth: AI-read year-to-date figure (n/a for n/a weeks), Project 1's 5% for the rest | 5.00% | Project 1's 5.0% (AI off) | value $276.82; no sleeve |
+| Project 1 operating cases (sales per warehouse, members, openings, margins, capex) | base | low / high | implied 3.43% / 4.88%; no sleeve in any case |
+| FY2027 comparable growth: AI-read year-to-date figure (7.5% for 9 weeks), Project 1's 5% for the rest | 5.43% | Project 1's 5.0% (AI off) | value $276.82; no sleeve |
 | Terminal growth and terminal ROIC | 2.5% / 12% | 3.5% / 18% (bull) | implied 5.20%; no sleeve |
 | Beta (COST on VT, monthly) | 0.84 (60 months, s.e. 0.18) | 0.52 (36 months) to 0.84 | required 7.26% to 8.73%; no sleeve |
 | Equity risk premium | 4.5% (Project 1) | 4.0% / 5.5% | required 8.31% / 9.58%; no sleeve |

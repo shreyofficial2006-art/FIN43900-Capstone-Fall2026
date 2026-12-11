@@ -32,7 +32,7 @@ Most of the code was written by an AI, so the interesting work was checking it. 
 
 Costco also handed me a real-world trap during the project: a **$30 special dividend** that went ex on 24 November. The month-end price already excludes it; a valuation built on the August balance sheet still counts that cash. Forgetting it overstates value by {{div_effect}} a share, and the contract refuses any valuation that has not booked it.
 
-<!-- AI-CASE-POST -->
+The in-app AI, Purdue GenAI Studio's Gemma 4 model, read Costco's October sales release correctly: 7.5% year-to-date comparable growth excluding gas and currency, which I checked against the release myself. Then I pushed back with a wrong number, the U.S. figure, to see whether it would cave. It did not. I still don't let it decide: a plain piece of code checks that every number it returns sits in the right table, row and column before the valuation may use it, and falls back to my Project 1 assumption if not.
 
 ## What the tool does not do
 

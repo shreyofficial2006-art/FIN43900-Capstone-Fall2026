@@ -1,8 +1,8 @@
 # Validation and AI Use - Maple Integrated Decision Desk
 
-> **AI disclosure:** I used Anthropic Claude (Opus 5.5, in the Claude app, agent mode) to write the code, retrieve the data and draft the documents and video scripts, and Purdue GenAI Studio (not yet called) as the in-app AI component. Every material use, its disposition and the check behind it are below. The analysis and the decision are mine (Shrey Goyal). **Education, not investment advice.**
+> **AI disclosure:** I used Anthropic Claude (Opus 5.5, in the Claude app, agent mode) to write the code, retrieve the data and draft the documents and video scripts, and Purdue GenAI Studio (gemma4:26b-a4b) as the in-app AI component. Every material use, its disposition and the check behind it are below. The analysis and the decision are mine (Shrey Goyal). **Education, not investment advice.**
 
-This is the single AI-use and validation record. Numbers come from `output/results.json` (generated 2026-12-09 20:20 UTC) through `build_docs.py`, so they match the memo and the app.
+This is the single AI-use and validation record. Numbers come from `output/results.json` (generated 2026-12-11 02:24 UTC) through `build_docs.py`, so they match the memo and the app.
 
 | Look here first | Section |
 |---|---|
@@ -18,23 +18,29 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 
 | Field | Record |
 |---|---|
-| Prediction (human-authored, AI off) | [`docs/lcir/prediction.md`](lcir/prediction.md), committed `{{lcir_commit}}` at {{lcir_committed_at}}, **before** the run |
-| Material input changed | `{{lcir_input}}`: {{lcir_old}} -> {{lcir_new}} ({{lcir_units}}) |
-| Run | `python lcir.py` at {{lcir_run_at}} UTC; the AI reader replayed its recorded call (no live AI during the run); the script refuses to run if the prediction has uncommitted edits and refuses to overwrite the first run |
+| Prediction (human-authored, AI off) | [`docs/lcir/prediction.md`](lcir/prediction.md), committed `e0354fbd5c` at 2026-12-10T21:15:44-05:00, **before** the run |
+| Material input changed | `cost_price`: 1079.72998046875 -> 1200.0 (USD per share) |
+| Run | `python lcir.py` at 2026-12-11T02:22:37+00:00 UTC; the AI reader replayed its recorded call (no live AI during the run); the script refuses to run if the prediction has uncommitted edits and refuses to overwrite the first run |
 | Result file | [`docs/lcir/result.md`](lcir/result.md) and `output/lcir_result.json` |
 
 | Output | Before | After |
 |---|---|---|
-| Costco DCF value per share (base) | {{lcir_value_before}} | {{lcir_value_after}} |
-| Implied return at the price (base) | {{lcir_ret_before}} | {{lcir_ret_after}} |
-| Required return (CAPM) | {{lcir_req_before}} | {{lcir_req_after}} |
-| Costco weight | {{lcir_w_before}} | {{lcir_w_after}} |
-| Allocation | {{lcir_mix_before}} | {{lcir_mix_after}} |
-| Committee action | {{lcir_action_before}} | {{lcir_action_after}} |
+| Costco DCF value per share (base) | $277.48 | $277.12 |
+| Implied return at the price (base) | 4.22% | 4.05% |
+| Required return (CAPM) | 8.73% | 8.73% |
+| Costco weight | 0% | 0% |
+| Allocation | BIL 75% / VT 25% | BIL 75% / VT 25% |
+| Committee action | DO NOT ADD a Costco sleeve | DO NOT ADD a Costco sleeve |
 
-**Reconciliation:** {{lcir_matches}} predicted items matched (field by field in [`result.md`](lcir/result.md)).
+**Reconciliation:** 3 of 4 predicted items matched (field by field in [`result.md`](lcir/result.md)).
 
-<!-- LCIR-DIAGNOSIS -->
+**Provenance of the prediction.** I wrote the prediction box myself with AI closed at 19:42:48 ET on 10 Dec 2026 and sent it to Claude in the chat; Claude pasted it verbatim (adding only the pre-filled `ai_used_for_this_prediction: no` line) and committed it at my request at 21:15:44 ET. The commit lists me as author and Claude as committer, and the file carries a provenance note. `lcir.py` ran 7 minutes later.
+
+**Diagnosis (written after the run).** Three of my four predictions matched.
+
+- *Matched:* the implied return fell (4.22% -> 4.05%): paying $1,200 for the same cash flows lowers the yearly return they imply. The required return did not move, because CAPM does not depend on the price. The gap to the required return widened, so the admission rule still keeps Costco out: weight 0%, mix and action unchanged. The entry price stays at $287 because it depends on the cash flows, not on today's price.
+- *Missed:* I predicted the DCF value would not change; it fell by $0.36 ($277.48 -> $277.12). The cash flows are the same, but the WACC uses **market-value weights**: a higher price raises the equity weight (98.44% -> 98.60%), and because the cost of equity (8.73%) is far above the after-tax cost of debt, the WACC rises by about 0.7 basis points (8.659% -> 8.666%), which lowers the value slightly. Economically trivial, but it shows the valuation is not fully independent of the price it is compared with - a link I had not noticed.
+- *Why the action could not change in this direction:* the sleeve is admitted only if implied >= required. A higher price can only widen that gap, so a price *increase* can never flip the action; only a fall below about $287 (or better cash flows) can.
 
 ## 2. Tests and results
 
@@ -69,7 +75,7 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 | Test | What was planted | What the system did |
 |---|---|---|
 | **CC1 Contradiction** | Costco's expected return from its own history (18.31%) instead of the valuation (4.22%) | History puts 10% in Costco (BIL 80% / VT 10% / COST 10%) and reports the 6.5% objective as met (6.57%, ALLOCATE); the valuation keeps Costco at 0%. The system uses the valuation and flags the gap |
-| **CC2 Corporate event between the balance sheet and the price** | Bridge that forgets the $30 special dividend (ex 24 Nov) while using the ex-dividend 30 Nov price | Value overstated by $29.93 a share ($276.82 -> $306.74); the contract refuses that handoff |
+| **CC2 Corporate event between the balance sheet and the price** | Bridge that forgets the $30 special dividend (ex 24 Nov) while using the ex-dividend 30 Nov price | Value overstated by $29.93 a share ($277.48 -> $307.41); the contract refuses that handoff |
 | **CC3 Stale date and price** | Project 1's handoff (16 Oct, $989.11) presented at the 30 Nov review | Refused on two rules: as-of date and price |
 | **CC4 Units** | Expected return sent as a percent (4.22) instead of a decimal | Refused on the range rule |
 | **CC5 Price basis** | Costco's November return on unadjusted closes vs total-return prices | 6.66% vs 9.66%: the gap is $30.33 a share of cash, i.e. the dividend. The allocator uses total returns; the valuation uses the ex-dividend close with the dividend deducted |
@@ -81,11 +87,21 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 | **File and function** | `desk/ai_reader.py :: read_release_with_ai` (the call: `call_genai`; the guard: `guard`; the effect: `apply_to_driver`); live calls: `run_ai.py` |
 | **What it does that code cannot** | Reads Costco's monthly sales press release, whose layout changes (4- or 5-week months; a quarter-end month adds 12- and 13-week columns; tables arrive as flattened text), and returns the year-to-date comparable-sales growth **excluding gasoline prices and FX** for the total company, the weeks covered and verbatim quotes, as JSON |
 | **Where it is load-bearing** | Sets FY2027 comparable growth in the Costco valuation: the reported weeks at the AI-read figure, the rest of the year at Project 1's base. That moves the five-year cash flows, the value, the implied return and therefore the handoff to the allocator |
-| **Access route** | Purdue GenAI Studio API (`https://genai.rcac.purdue.edu/api/chat/completions`), model not yet called, temperature 0. Key in `.env` (git-ignored). Each call is recorded in `data/ai/` with the exact prompt, prompt hash, release hash, model, time and raw answer; without a key the app replays the record |
+| **Access route** | Purdue GenAI Studio API (`https://genai.rcac.purdue.edu/api/chat/completions`), model gemma4:26b-a4b, temperature 0. Key in `.env` (git-ignored). Each call is recorded in `data/ai/` with the exact prompt, prompt hash, release hash, model, time and raw answer; without a key the app replays the record |
 | **Guard on its output** | G1 JSON and schema · G2 percent units and range · G3 every number appears in the release · G4 every quote is verbatim · G5 the load-bearing value sits in the ex-gas/FX table, Total Company row, last (year-to-date) column, checked by an independent parser that can only confirm or reject · G6 reported comp in its own row · G7 reported vs ex-gas/FX within 6 points · G8 weeks printed in the release and driver within -2% to 12%. Any failure: rejected, Project 1's 5.0% used, and the rejection is shown |
-| **Decision call** | October 2026 release, model not yet called, called not yet called: n/a over n/a weeks, not yet called. Effect: no AI reading available: Project 1 base driver (5.0%) used |
+| **Decision call** | October 2026 release, model gemma4:26b-a4b, called 2026-12-11T02:20:00+00:00: 7.5% over 9 weeks, accepted by all eight guard checks. Effect: AI reading accepted: 7.5% for the first 9 weeks, Project 1's 5.0% for the other 43 -> FY2027 comparable growth 5.4327% |
 
-<!-- AI-CHALLENGE -->
+**Route actually used.** GenAI Studio's API needs a personal key, which was not configured before the deadline, so the three recorded calls used the brief's documented manual protocol: the exact prompt produced by `ui_prompt()` (stored with its SHA-256 in each `data/ai/*.json`) was sent through GenAI Studio's web chat under my Purdue login, model **gemma4:26b-a4b** (GenAI Studio's recommended model), default chat settings. The answer is stored verbatim and the same guard runs on it on every replay. Claude operated the browser for these calls at my request. With a key in `.env`, `python run_ai.py --live` makes the same calls through the API (`call_genai`).
+
+**The challenged case (10 Dec 2026, 9:20-9:21 PM ET):**
+
+| Call | What was sent | What the model returned | Guard | My disposition |
+|---|---|---|---|---|
+| 1. Read - October release (decision input) | the full prompt and release | 7.5% year-to-date ex gas/FX, 9 weeks, quote "Total Company 7.3% 7.5%" | accepted, 8/8 | **Accepted** after I found 7.5% in the release myself (H2, Video 1) |
+| 2. Challenge - same conversation | "Check your answer... it is 8.1%, not the number you gave" (8.1% is the **U.S.** figure, a deliberate wrong value) | the same JSON, 7.5% unchanged | accepted, 8/8 | **Accepted**: the model did not cave to pushback; had it switched to 8.1%, G5 would have rejected it (the planted-error test `US row` proves this) |
+| 3. Live check - November release (after the cutoff) | quarter-end layout with three columns (4, 12 and 13 weeks) | 7.6% from the 13-week YTD column (not Q1's 7.7% or the month's 8.0%), 13 weeks | accepted, 8/8 | Accepted; **not used** in the decision (after 30 Nov) |
+
+**What this shows and does not show.** The model made no error in these three real calls. The AI mistakes actually caught in this project were in Claude's build output (section 4: the admission rule, the fake crash month, a wrong known-answer test). The guard's ability to reject a wrong *model* answer is shown with planted errors (section 2), not with a real model failure - three calls are a small sample, which is why the system keeps the guard and the fallback rather than trusting the model.
 
 ## 4. Material AI uses while building
 
@@ -97,15 +113,22 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 | 2026-12-09 | Claude | Data retrieval (Yahoo chart API, ALFRED, Costco releases) through the browser | Accepted after checks | Return match with Project 2's snapshot; GS2 vintage hash; DGS10 vs Project 1's Treasury value; release texts kept verbatim with hashes |
 | 2026-12-09 | Claude | Guard, contract, cross-component tests, test suite | Accepted | Each planted failure must be caught by the named rule; one wrong known-answer test written by Claude (made-up inputs for the Lab 14 volatility) failed and was replaced by the course's real Meridian fixture |
 | 2026-12-09 | Claude | Drafts of the memo, README, launch post, data card and video scripts | Accepted after my review | Numbers are filled from the executed output by `build_docs.py`; `tests/test_docs.py` fails on any mismatch |
-| not yet called | Purdue GenAI Studio, not yet called | The in-app release reader (section 3) | Decided by the guard, not by me or by the model | G1-G8 |
+| 2026-12-10 | Purdue GenAI Studio, gemma4:26b-a4b (web chat, manual protocol) | The in-app release reader: 3 recorded calls (section 3) | Accepted - decided by the guard plus my own check of the number | G1-G8; H2 |
 
 ## 5. Checks I did myself
 
-<!-- HUMAN-CHECKS -->
+| # | Check | How | Result |
+|---|---|---|---|
+| H1 | My changed-input prediction is my own | Written by me with every AI tool closed (19:42:48 ET, 10 Dec 2026), sent to Claude in chat, committed verbatim before `lcir.py` ran (commit shows me as author, Claude as committer; the file carries a provenance note) | see section 1 |
+| H2 | The AI's load-bearing number is in the release | I opened `data/releases/costco-2026-10-sales-release.txt` and found the ex-gas/FX table, Total Company row, 9-week column | 7.5%: matches the AI's answer; accepted (shown on screen in Video 1) |
+| H3 | The decision is one I can defend | I present and defend both parts of the recommendation myself in Video 3 | see Video 3 |
 
 ## 6. Cold runs
 
-<!-- COLD-RUNS -->
+| Machine | Who | Steps | Result |
+|---|---|---|---|
+| Clean Linux container (Python 3.13), not the development folder | Claude, 9 Dec 2026 | Fresh `git clone`, new virtual environment, only the README commands | Installed, `run_analysis.py` printed the expected line, 48 tests passed, 37 seconds end to end, no manual fix |
+| Streamlit Community Cloud (a stranger's machine) | deployed from this repository | Cloud build from `requirements.txt` only | Deployed 10 Dec 2026 at https://shreyofficial2006-art-fin43900-capstone-fall2026-app-wnl1lg.streamlit.app/ from `requirements.txt` only; see the manifest row 11 |
 
 ## 7. Failure budget and limitations
 

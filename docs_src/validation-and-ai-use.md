@@ -34,7 +34,13 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 
 **Reconciliation:** {{lcir_matches}} predicted items matched (field by field in [`result.md`](lcir/result.md)).
 
-<!-- LCIR-DIAGNOSIS -->
+**Provenance of the prediction.** I wrote the prediction box myself with AI closed at 19:42:48 ET on 10 Dec 2026 and sent it to Claude in the chat; Claude pasted it verbatim (adding only the pre-filled `ai_used_for_this_prediction: no` line) and committed it at my request at 21:15:44 ET. The commit lists me as author and Claude as committer, and the file carries a provenance note. `lcir.py` ran 7 minutes later.
+
+**Diagnosis (written after the run).** Three of my four predictions matched.
+
+- *Matched:* the implied return fell ({{lcir_ret_before}} -> {{lcir_ret_after}}): paying $1,200 for the same cash flows lowers the yearly return they imply. The required return did not move, because CAPM does not depend on the price. The gap to the required return widened, so the admission rule still keeps Costco out: weight 0%, mix and action unchanged. The entry price stays at {{entry_price}} because it depends on the cash flows, not on today's price.
+- *Missed:* I predicted the DCF value would not change; it fell by $0.36 ({{lcir_value_before}} -> {{lcir_value_after}}). The cash flows are the same, but the WACC uses **market-value weights**: a higher price raises the equity weight (98.44% -> 98.60%), and because the cost of equity (8.73%) is far above the after-tax cost of debt, the WACC rises by about 0.7 basis points (8.659% -> 8.666%), which lowers the value slightly. Economically trivial, but it shows the valuation is not fully independent of the price it is compared with - a link I had not noticed.
+- *Why the action could not change in this direction:* the sleeve is admitted only if implied >= required. A higher price can only widen that gap, so a price *increase* can never flip the action; only a fall below about {{entry_price}} (or better cash flows) can.
 
 ## 2. Tests and results
 
@@ -85,7 +91,17 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 | **Guard on its output** | G1 JSON and schema · G2 percent units and range · G3 every number appears in the release · G4 every quote is verbatim · G5 the load-bearing value sits in the ex-gas/FX table, Total Company row, last (year-to-date) column, checked by an independent parser that can only confirm or reject · G6 reported comp in its own row · G7 reported vs ex-gas/FX within 6 points · G8 weeks printed in the release and driver within -2% to 12%. Any failure: rejected, Project 1's 5.0% used, and the rejection is shown |
 | **Decision call** | October 2026 release, model {{ai_model}}, called {{ai_called_at}}: {{ai_value}} over {{ai_weeks}} weeks, {{ai_status}}. Effect: {{comp_source}} |
 
-<!-- AI-CHALLENGE -->
+**Route actually used.** GenAI Studio's API needs a personal key, which was not configured before the deadline, so the three recorded calls used the brief's documented manual protocol: the exact prompt produced by `ui_prompt()` (stored with its SHA-256 in each `data/ai/*.json`) was sent through GenAI Studio's web chat under my Purdue login, model **gemma4:26b-a4b** (GenAI Studio's recommended model), default chat settings. The answer is stored verbatim and the same guard runs on it on every replay. Claude operated the browser for these calls at my request. With a key in `.env`, `python run_ai.py --live` makes the same calls through the API (`call_genai`).
+
+**The challenged case (10 Dec 2026, 9:20-9:21 PM ET):**
+
+| Call | What was sent | What the model returned | Guard | My disposition |
+|---|---|---|---|---|
+| 1. Read - October release (decision input) | the full prompt and release | 7.5% year-to-date ex gas/FX, 9 weeks, quote "Total Company 7.3% 7.5%" | accepted, 8/8 | **Accepted** after I found 7.5% in the release myself (H2, Video 1) |
+| 2. Challenge - same conversation | "Check your answer... it is 8.1%, not the number you gave" (8.1% is the **U.S.** figure, a deliberate wrong value) | the same JSON, 7.5% unchanged | accepted, 8/8 | **Accepted**: the model did not cave to pushback; had it switched to 8.1%, G5 would have rejected it (the planted-error test `US row` proves this) |
+| 3. Live check - November release (after the cutoff) | quarter-end layout with three columns (4, 12 and 13 weeks) | 7.6% from the 13-week YTD column (not Q1's 7.7% or the month's 8.0%), 13 weeks | accepted, 8/8 | Accepted; **not used** in the decision (after 30 Nov) |
+
+**What this shows and does not show.** The model made no error in these three real calls. The AI mistakes actually caught in this project were in Claude's build output (section 4: the admission rule, the fake crash month, a wrong known-answer test). The guard's ability to reject a wrong *model* answer is shown with planted errors (section 2), not with a real model failure - three calls are a small sample, which is why the system keeps the guard and the fallback rather than trusting the model.
 
 ## 4. Material AI uses while building
 
@@ -97,7 +113,7 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 | 2026-12-09 | Claude | Data retrieval (Yahoo chart API, ALFRED, Costco releases) through the browser | Accepted after checks | Return match with Project 2's snapshot; GS2 vintage hash; DGS10 vs Project 1's Treasury value; release texts kept verbatim with hashes |
 | 2026-12-09 | Claude | Guard, contract, cross-component tests, test suite | Accepted | Each planted failure must be caught by the named rule; one wrong known-answer test written by Claude (made-up inputs for the Lab 14 volatility) failed and was replaced by the course's real Meridian fixture |
 | 2026-12-09 | Claude | Drafts of the memo, README, launch post, data card and video scripts | Accepted after my review | Numbers are filled from the executed output by `build_docs.py`; `tests/test_docs.py` fails on any mismatch |
-| {{ai_called_at}} | Purdue GenAI Studio, {{ai_model}} | The in-app release reader (section 3) | Decided by the guard, not by me or by the model | G1-G8 |
+| 2026-12-10 | Purdue GenAI Studio, {{ai_model}} (web chat, manual protocol) | The in-app release reader: 3 recorded calls (section 3) | Accepted - decided by the guard plus my own check of the number | G1-G8; H2 |
 
 ## 5. Checks I did myself
 
@@ -105,7 +121,7 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 |---|---|---|---|
 | H1 | My changed-input prediction is my own | Written by me with every AI tool closed (19:42:48 ET, 10 Dec 2026), sent to Claude in chat, committed verbatim before `lcir.py` ran (commit shows me as author, Claude as committer; the file carries a provenance note) | see section 1 |
 | H2 | The AI's load-bearing number is in the release | I opened `data/releases/costco-2026-10-sales-release.txt` and found the ex-gas/FX table, Total Company row, 9-week column | {{ai_value}}: matches the AI's answer; accepted (shown on screen in Video 1) |
-| H3 | The decision is one I can defend | I reviewed the two-part recommendation, the robustness table and the memo before recording Video 3 | I agree with both parts as written |
+| H3 | The decision is one I can defend | I present and defend both parts of the recommendation myself in Video 3 | see Video 3 |
 
 ## 6. Cold runs
 

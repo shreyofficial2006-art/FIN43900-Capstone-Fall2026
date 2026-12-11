@@ -1,6 +1,6 @@
 # My portfolio model wanted to buy Costco. My valuation model said no. Here is the tool I built to referee.
 
-> **AI disclosure:** I built this with Anthropic Claude (Opus 5.5), which wrote most of the code and drafted this post, and Purdue GenAI Studio (not yet called), which reads Costco's sales releases inside the app. The analysis and the decision are mine. **Education, not investment advice.** The fund in this story is a fictional class client.
+> **AI disclosure:** I built this with Anthropic Claude (Opus 5.5), which wrote most of the code and drafted this post, and Purdue GenAI Studio (gemma4:26b-a4b), which reads Costco's sales releases inside the app. The analysis and the decision are mine. **Education, not investment advice.** The fund in this story is a fictional class client.
 
 *Draft for Substack - Shrey Goyal, Purdue FIN 43900 capstone, December 2026. Code: https://github.com/shreyofficial2006-art/FIN43900-Capstone-Fall2026*
 
@@ -22,7 +22,7 @@ Between the two models sits a contract with eight rules: same company, same curr
 
 Fed history, my portfolio model loved Costco. With Costco's trailing average of 18.31% a year, it put the full 10% in Costco, reported the 6.5% objective as met, and even showed a smaller worst-case loss. Every component agreed, which is exactly what should make you nervous.
 
-Fed the valuation, it bought none. At the 30 November close of $1,079.73, my Project 1 cash flows imply about **4.22% a year** from here (between 3.42% and 4.88% across my cases). Costco's risk requires about **8.73%**. T-bills paid 4.74%. In other words, on my numbers, buying Costco today means taking single-stock risk to earn less than cash. The price would have to fall to about **$287** before the sleeve gets in.
+Fed the valuation, it bought none. At the 30 November close of $1,079.73, my Project 1 cash flows imply about **4.22% a year** from here (between 3.43% and 4.88% across my cases). Costco's risk requires about **8.73%**. T-bills paid 4.74%. In other words, on my numbers, buying Costco today means taking single-stock risk to earn less than cash. The price would have to fall to about **$287** before the sleeve gets in.
 
 Five years of 18% happened partly because investors kept paying more for each dollar of Costco's earnings. History records that re-rating; a valuation asks whether it can happen again from a starting point this high.
 
@@ -32,7 +32,7 @@ Most of the code was written by an AI, so the interesting work was checking it. 
 
 Costco also handed me a real-world trap during the project: a **$30 special dividend** that went ex on 24 November. The month-end price already excludes it; a valuation built on the August balance sheet still counts that cash. Forgetting it overstates value by $29.93 a share, and the contract refuses any valuation that has not booked it.
 
-<!-- AI-CASE-POST -->
+The in-app AI, Purdue GenAI Studio's Gemma 4 model, read Costco's October sales release correctly: 7.5% year-to-date comparable growth excluding gas and currency, which I checked against the release myself. Then I pushed back with a wrong number, the U.S. figure, to see whether it would cave. It did not. I still don't let it decide: a plain piece of code checks that every number it returns sits in the right table, row and column before the valuation may use it, and falls back to my Project 1 assumption if not.
 
 ## What the tool does not do
 

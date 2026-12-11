@@ -1,6 +1,6 @@
 # Maple Integrated Decision Desk - FIN 43900 Capstone (Shrey Goyal)
 
-> **AI disclosure:** I used Anthropic Claude (Opus 5.5, in the Claude app) to write the code, retrieve the data and draft the documents, and Purdue GenAI Studio (not yet called) inside the app to read Costco's monthly sales releases. The full record is in [`docs/validation-and-ai-use.md`](docs/validation-and-ai-use.md). **The analysis and the decision are mine** (Shrey Goyal).
+> **AI disclosure:** I used Anthropic Claude (Opus 5.5, in the Claude app) to write the code, retrieve the data and draft the documents, and Purdue GenAI Studio (gemma4:26b-a4b) inside the app to read Costco's monthly sales releases. The full record is in [`docs/validation-and-ai-use.md`](docs/validation-and-ai-use.md). **The analysis and the decision are mine** (Shrey Goyal).
 >
 > **Education, not investment advice.** The Maple Education Fund is a fictional course client.
 
@@ -8,7 +8,7 @@
 
 **Recommendation** (memo: [`docs/decision-memo.md`](docs/decision-memo.md) · executed output, readable without running anything: [`output/results.md`](output/results.md))
 
-1. **Action: DO NOT ADD a Costco sleeve.** At $1,079.73 (30 Nov close) Costco's price implies **4.22% a year** on my base-case cash flows (range 3.42% to 4.88%), below the **8.73%** its market risk requires and below the 4.74% T-bill yield. Keep the reserve at **BIL 75% / VT 25%** (Project 2's pilot mix, re-checked on 30 Nov). Re-open the question below about **$287** a share, or when Costco's results lift the cash flows enough.
+1. **Action: DO NOT ADD a Costco sleeve.** At $1,079.73 (30 Nov close) Costco's price implies **4.22% a year** on my base-case cash flows (range 3.43% to 4.88%), below the **8.73%** its market risk requires and below the 4.74% T-bill yield. Keep the reserve at **BIL 75% / VT 25%** (Project 2's pilot mix, re-checked on 30 Nov). Re-open the question below about **$287** a share, or when Costco's results lift the cash flows enough.
 2. **System: APPROVE** for decision use on single-name sleeve proposals, on three conditions: re-run after every Costco filing (next: Q1 FY2027 results, 10 Dec 2026); the AI reader only feeds the valuation behind its guard; the core four-fund allocation stays a Project 2 pilot until the committee resolves its objective/loss-limit conflict.
 
 | | |
@@ -17,6 +17,8 @@
 | **Decision** | Add a Costco sleeve (0, 5 or 10% of the reserve) or not; approve, revise, defer or reject the system for this kind of decision |
 | **Horizon and constraints** | Project 2's mandate: 7-year reserve, at least 10% in BIL, worst 12-month loss no worse than -15%, 6.5% modeled objective; plus the proposal's own 10% cap on a single stock |
 | **As-of date** | 30 November 2026 for both components (prices, GS2 vintage, Treasury yield, valuation date). Company news published by then is used; later news is a live check only |
+
+**Live app (no install):** https://shreyofficial2006-art-fin43900-capstone-fall2026-app-wnl1lg.streamlit.app/
 
 ![The app on the 30 Nov 2026 base case](output/app_decision.png)
 

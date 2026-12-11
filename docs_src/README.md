@@ -18,6 +18,8 @@
 | **Horizon and constraints** | Project 2's mandate: 7-year reserve, at least 10% in BIL, worst 12-month loss no worse than -15%, 6.5% modeled objective; plus the proposal's own 10% cap on a single stock |
 | **As-of date** | {{as_of}} for both components (prices, GS2 vintage, Treasury yield, valuation date). Company news published by then is used; later news is a live check only |
 
+**Live app (no install):** {{app_url}}
+
 ![The app on the 30 Nov 2026 base case](output/app_decision.png)
 
 ## Run it (about 5 minutes the first time)
