@@ -101,11 +101,18 @@ This is the single AI-use and validation record. Numbers come from `output/resul
 
 ## 5. Checks I did myself
 
-<!-- HUMAN-CHECKS -->
+| # | Check | How | Result |
+|---|---|---|---|
+| H1 | My changed-input prediction is my own | Written by me with every AI tool closed (19:42:48 ET, 10 Dec 2026), sent to Claude in chat, committed verbatim before `lcir.py` ran (commit shows me as author, Claude as committer; the file carries a provenance note) | see section 1 |
+| H2 | The AI's load-bearing number is in the release | I opened `data/releases/costco-2026-10-sales-release.txt` and found the ex-gas/FX table, Total Company row, 9-week column | {{ai_value}}: matches the AI's answer; accepted (shown on screen in Video 1) |
+| H3 | The decision is one I can defend | I reviewed the two-part recommendation, the robustness table and the memo before recording Video 3 | I agree with both parts as written |
 
 ## 6. Cold runs
 
-<!-- COLD-RUNS -->
+| Machine | Who | Steps | Result |
+|---|---|---|---|
+| Clean Linux container (Python 3.13), not the development folder | Claude, 9 Dec 2026 | Fresh `git clone`, new virtual environment, only the README commands | Installed, `run_analysis.py` printed the expected line, 48 tests passed, 37 seconds end to end, no manual fix |
+| Streamlit Community Cloud (a stranger's machine) | deployed from this repository | Cloud build from `requirements.txt` only | {{cloud_status}} |
 
 ## 7. Failure budget and limitations
 

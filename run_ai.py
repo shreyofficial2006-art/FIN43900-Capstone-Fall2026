@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from desk import ai_reader as A  # noqa: E402
 
-PREFERRED = ["gpt-oss:120b", "llama3.3:70b", "llama3.1:latest"]
+PREFERRED = ["gemma4:26b-a4b", "gpt-oss:120b", "llama3.3:70b", "llama3.1:latest"]
 
 
 def pick_model(key: str) -> str:

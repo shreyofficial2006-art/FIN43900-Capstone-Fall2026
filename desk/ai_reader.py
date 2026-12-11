@@ -49,7 +49,7 @@ RELEASES = ROOT / "data" / "releases"
 RECORDS = ROOT / "data" / "ai"
 ENDPOINT = "https://genai.rcac.purdue.edu/api/chat/completions"
 MODELS_ENDPOINT = "https://genai.rcac.purdue.edu/api/models"
-DEFAULT_MODEL = "gpt-oss:120b"
+DEFAULT_MODEL = "gemma4:26b-a4b"   # GenAI Studio's recommended model, Dec 2026
 DECISION_RELEASE = "costco-2026-10-sales-release.txt"     # last release published by 30 Nov 2026
 LIVE_CHECK_RELEASE = "costco-2026-11-sales-release.txt"   # published 2 Dec 2026: live check only
 BASE_COMP = 0.05                                          # Project 1 base comparable growth
@@ -318,6 +318,37 @@ def run_live(release: str, model: str, key: str, kind: str = "read",
     RECORDS.mkdir(parents=True, exist_ok=True)
     record_path(release, model, kind).write_text(json.dumps(rec, indent=2, ensure_ascii=False),
                                                  encoding="utf-8")
+    return rec
+
+
+def ui_prompt(release_text: str) -> str:
+    """The same instructions as one chat message, for the GenAI Studio web chat
+    (the documented manual protocol when no API key is configured)."""
+    return SYSTEM_PROMPT + "\n\n" + USER_TEMPLATE.format(release=release_text)
+
+
+def save_manual_record(release: str, model: str, prompt: str, content: str, called_at_utc: str,
+                       kind: str = "read", run_by: str = "", follow_up: str | None = None,
+                       first_answer: str | None = None) -> dict:
+    """Record a call made through GenAI Studio's web chat (manual protocol):
+    the exact prompt typed, the model selected and the answer as displayed."""
+    messages = [{"role": "user", "content": prompt}]
+    if kind == "challenge":
+        messages += [{"role": "assistant", "content": first_answer or ""},
+                     {"role": "user", "content": follow_up or ""}]
+    text = read_release(release)
+    rec = {
+        "component": "desk/ai_reader.py :: read_release_with_ai",
+        "kind": kind, "release_file": f"data/releases/{release}", "release_sha256": sha256_text(text),
+        "endpoint": "https://genai.rcac.purdue.edu/ (web chat; documented manual protocol, no API key configured)",
+        "model_requested": model, "model_reported": model, "temperature": "GenAI Studio chat default",
+        "called_at_utc": called_at_utc, "latency_seconds": None, "run_by": run_by,
+        "messages": messages, "prompt_sha256": sha256_text(json.dumps(messages, ensure_ascii=False)),
+        "content": content, "usage": None,
+        "challenge_wrong_value": 8.1 if kind == "challenge" else None,
+    }
+    RECORDS.mkdir(parents=True, exist_ok=True)
+    record_path(release, model, kind).write_text(json.dumps(rec, indent=2, ensure_ascii=False), encoding="utf-8")
     return rec
 
 
